@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI Family Pension Processing System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Include SheetJS for Excel reading -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <style>
+        /* Enhanced homepage with Excel upload */
+        .home-main {
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .home-title {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .home-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+        
+        /* Search Section */
+        .search-section {
+            background: var(--light-blue);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px auto;
+            max-width: 800px;
+            border: 2px solid var(--border);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+        
+        .search-title {
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        /* File Upload Area */
+        .file-upload-area {
+            border: 3px dashed var(--secondary-blue);
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.7);
+            margin: 25px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .file-upload-area:hover {
+            background: rgba(59, 130, 246, 0.05);
+            border-color: var(--sky-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(125, 211, 252, 0.3);
+        }
+        
+        .file-upload-area.drag-over {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px var(--glow);
+        }
+        
+        .file-upload-area i {
+            font-size: 3.5rem;
+            color: var(--secondary-blue);
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload-area:hover i {
+            color: var(--sky-blue);
+            transform: scale(1.1);
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .file-note {
+            color: var(--gray);
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .selected-file {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 2px solid var(--border);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .selected-file span {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Search Box */
+        .search-box {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .search-input {
+            flex: 1;
+            min-width: 300px;
+            padding: 16px 20px;
+            border: 3px solid var(--border);
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .search-input:focus {
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 3px var(--glow),
+                        0 6px 20px rgba(59, 130, 246, 0.2);
+            outline: none;
+            transform: translateY(-2px);
+        }
+        
+        /* Employee Info Display */
+        .employee-info {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+            border: 2px solid var(--border);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .employee-info.show {
+            display: block;
+        }
+        
+        .employee-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-blue);
+        }
+        
+        .employee-header h3 {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .info-item {
+            background: var(--light-blue);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-blue);
+        }
+        
+        .info-item strong {
+            color: var(--primary-blue);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .info-item span {
+            color: var(--gray-dark);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* Action Buttons */
+        .start-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .start-button {
+            padding: 18px 35px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            min-width: 220px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .start-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .start-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .start-button i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .start-button:hover i {
+            transform: scale(1.2);
+        }
+        
+        .start-button-primary {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.3);
+        }
+        
+        .start-button-primary:hover {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(30, 58, 138, 0.4);
+        }
+        
+        .start-button-secondary {
+            background: white;
+            color: var(--primary-blue);
+            border: 3px solid var(--secondary-blue);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+        }
+        
+        .start-button-secondary:hover {
+            background: var(--light-blue);
+            border-color: var(--sky-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.3);
+        }
+        
+        .button-label {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .button-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Quick Instructions */
+        .quick-instructions {
+            max-width: 800px;
+            margin: 50px auto 0;
+            padding: 30px;
+            background: var(--light-blue);
+            border-radius: 15px;
+            border-left: 5px solid var(--secondary-blue);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+        
+        .quick-instructions h3 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        
+        .step {
+            text-align: center;
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--sky-blue) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover .step-number {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+        
+        .step p {
+            color: var(--gray-dark);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* Status Messages */
+        .status-message {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .status-message.show {
+            display: flex;
+        }
+        
+        .status-message.success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid var(--success);
+        }
+        
+        .status-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid var(--error);
+        }
+        
+        .status-message.info {
+            background: #dbeafe;
+            color: #1e40af;
+            border-left: 4px solid var(--secondary-blue);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        /* Data Summary */
+        .data-summary {
+            background: #d1ecf1;
+            border: 2px solid #bee5eb;
+            color: #0c5460;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .summary-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+        
+        .summary-content i {
+            font-size: 1.8rem;
+        }
+        
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .home-title {
+                font-size: 2rem;
+            }
+            
+            .home-subtitle {
+                font-size: 1.1rem;
+                padding: 0 15px;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .search-input {
+                min-width: 100%;
+            }
+            
+            .start-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .start-button {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .steps {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                <div>
+                    <h1>State Bank of India</h1>
+                    <p class="tagline">Family Pension Processing Portal</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="home-main">
+                <h2 class="home-title">Welcome to SBI Family Pension System</h2>
+                <p class="home-subtitle">
+                    Search employee details from Excel file and automatically fill forms for family pension processing.
+                </p>
+                
+                <!-- Excel Upload and Search Section -->
+                <div class="search-section">
+                    <h3 class="search-title">
+                        <i class="fas fa-search"></i> Search Employee Details
+                    </h3>
+                    
+                    <!-- Excel File Upload -->
+                    <div class="file-upload-area" id="dropArea">
+                        <i class="fas fa-file-excel"></i>
+                        <h3>Upload Employee Excel File</h3>
+                        <p>Click to browse or drag & drop .xlsx or .xls file</p>
+                        <p class="file-note">File remains on your computer - not uploaded anywhere</p>
+                        <input type="file" id="excelFile" class="file-input" accept=".xlsx,.xls">
+                    </div>
+                    
+                    <div id="selectedFileInfo" class="selected-file" style="display: none;">
+                        <span>
+                            <i class="fas fa-file-excel" style="color: #217346;"></i>
+                            <strong id="fileName">No file selected</strong>
+                        </span>
+                        <button onclick="clearFile()" class="btn btn-sm btn-secondary">
+                            <i class="fas fa-times"></i> Clear
+                        </button>
+                    </div>
+                    
+                    <!-- Employee ID Search -->
+                    <div class="search-box">
+                        <input type="text" 
+                               id="employeeId" 
+                               class="search-input"
+                               placeholder="Enter Employee ID (e.g., EMP001, 12345)">
+                        <button onclick="searchEmployee()" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Search Employee
+                        </button>
+                    </div>
+                    
+                    <!-- Status Messages -->
+                    <div id="searchMessage" class="status-message">
+                        <i class="fas fa-info-circle"></i>
+                        <span></span>
+                    </div>
+                    
+                    <!-- Employee Information Display -->
+                    <div id="employeeInfo" class="employee-info">
+                        <div class="employee-header">
+                            <h3><i class="fas fa-user-check"></i> Employee Found</h3>
+                            <button onclick="useThisData()" class="btn btn-primary">
+                                <i class="fas fa-arrow-right"></i> Use This Data
+                            </button>
+                        </div>
+                        <div class="info-grid" id="employeeDetails">
+                            <!-- Filled by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="start-buttons">
+                    <a href="form1.html" class="start-button start-button-primary">
+                        <i class="fas fa-edit"></i>
+                        <span class="button-label">Start New Application</span>
+                        <span class="button-description">Fill Form 1: Data Input Sheet</span>
+                    </a>
+                    
+                    <a href="form2.html" class="start-button start-button-secondary">
+                        <i class="fas fa-file-contract"></i>
+                        <span class="button-label">View Main Form</span>
+                        <span class="button-description">Auto-filled from Form 1 data</span>
+                    </a>
+                </div>
+                
+                <!-- Quick Instructions -->
+                <div class="quick-instructions">
+                    <h3><i class="fas fa-lightbulb"></i> How It Works</h3>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <p>Upload <strong>Employee Excel File</strong> with details</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <p>Search by <strong>Employee ID</strong> to find details</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <p>Click <strong>"Use This Data"</strong> to auto-fill Form 1</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <p><strong>Form 2</strong> automatically populates all data</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 State Bank of India - Family Pension Processing System</p>
+            <p><i class="fas fa-usb"></i> Portable Version | Works offline | No installation required</p>
+        </footer>
+    </div>
+
+    <script>
+        // Global variables
+        let currentWorkbook = null;
+        let currentEmployeeData = null;
+        
+        // DOM Elements
+        const excelFileInput = document.getElementById('excelFile');
+        const dropArea = document.getElementById('dropArea');
+        const selectedFileInfo = document.getElementById('selectedFileInfo');
+        const fileName = document.getElementById('fileName');
+        const employeeIdInput = document.getElementById('employeeId');
+        const searchMessage = document.getElementById('searchMessage');
+        const employeeInfo = document.getElementById('employeeInfo');
+        const employeeDetails = document.getElementById('employeeDetails');
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            checkForSavedData();
+        });
+        
+        function setupEventListeners() {
+            // File selection via click
+            dropArea.addEventListener('click', () => {
+                excelFileInput.click();
+            });
+            
+            // File selection via input change
+            excelFileInput.addEventListener('change', handleFileSelect);
+            
+            // Drag and drop functionality
+            setupDragAndDrop();
+            
+            // Allow pressing Enter in search box
+            employeeIdInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    searchEmployee();
+                }
+            });
+            
+            // Auto-focus search input
+            employeeIdInput.focus();
+        }
+        
+        function setupDragAndDrop() {
+            // Prevent default drag behaviors
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, preventDefaults, false);
+                document.body.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            // Highlight drop area when item is dragged over it
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropArea.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, unhighlight, false);
+            });
+            
+            // Handle dropped files
+            dropArea.addEventListener('drop', handleDrop, false);
+        }
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        function highlight() {
+            dropArea.classList.add('drag-over');
+        }
+        
+        function unhighlight() {
+            dropArea.classList.remove('drag-over');
+        }
+        
+        // Handle file selection via input
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                processExcelFile(file);
+            }
+        }
+        
+        // Handle dropped files
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const file = dt.files[0];
+            
+            if (file && (file.name.endsWith('.xlsx') || file.name.endsWith('.xls'))) {
+                processExcelFile(file);
+                
+                // Also set the file input (for consistency)
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(file);
+                excelFileInput.files = dataTransfer.files;
+            } else {
+                showMessage('Please drop an Excel file (.xlsx or .xls)', 'error');
+            }
+        }
+        
+        // Process the selected Excel file
+        function processExcelFile(file) {
+            // Show file info
+            fileName.textContent = file.name;
+            selectedFileInfo.style.display = 'flex';
+            
+            // Add glow effect
+            dropArea.style.boxShadow = '0 0 0 3px var(--glow), 0 10px 30px rgba(125, 211, 252, 0.3)';
+            
+            // Read the Excel file
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    currentWorkbook = XLSX.read(data, { type: 'array' });
+                    showMessage(`Excel file loaded successfully: ${file.name}`, 'success');
+                    console.log('Sheet names:', currentWorkbook.SheetNames);
+                    
+                    // Auto-focus search input
+                    employeeIdInput.focus();
+                } catch (error) {
+                    showMessage('Error reading Excel file. Please check the file format.', 'error');
+                    console.error('Excel read error:', error);
+                }
+            };
+            
+            reader.onerror = function() {
+                showMessage('Error reading file. Please try again.', 'error');
+            };
+            
+            reader.readAsArrayBuffer(file);
+        }
+        
+        // Clear selected file
+        function clearFile() {
+            excelFileInput.value = '';
+            selectedFileInfo.style.display = 'none';
+            currentWorkbook = null;
+            employeeIdInput.value = '';
+            hideEmployeeInfo();
+            showMessage('File cleared. Please select a new Excel file.', 'info');
+            dropArea.style.boxShadow = '';
+        }
+        
+        // Show message to user
+        function showMessage(text, type) {
+            searchMessage.querySelector('span').textContent = text;
+            searchMessage.className = `status-message ${type} show`;
+            
+            // Change icon based on type
+            const icon = searchMessage.querySelector('i');
+            switch(type) {
+                case 'success':
+                    icon.className = 'fas fa-check-circle';
+                    break;
+                case 'error':
+                    icon.className = 'fas fa-exclamation-circle';
+                    break;
+                default:
+                    icon.className = 'fas fa-info-circle';
+            }
+            
+            // Auto-hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    searchMessage.classList.remove('show');
+                }, 5000);
+            }
+        }
+        
+        // Search for employee by ID
+        function searchEmployee() {
+            // Clear previous results
+            hideEmployeeInfo();
+            currentEmployeeData = null;
+            
+            // Validate inputs
+            const empId = employeeIdInput.value.trim();
+            if (!empId) {
+                showMessage('Please enter an Employee ID', 'error');
+                employeeIdInput.classList.add('shake');
+                setTimeout(() => employeeIdInput.classList.remove('shake'), 500);
+                return;
+            }
+            
+            if (!currentWorkbook) {
+                showMessage('Please select an Excel file first', 'error');
+                excelFileInput.parentElement.classList.add('shake');
+                setTimeout(() => excelFileInput.parentElement.classList.remove('shake'), 500);
+                return;
+            }
+            
+            // Get the first sheet
+            const sheetName = currentWorkbook.SheetNames[0];
+            const worksheet = currentWorkbook.Sheets[sheetName];
+            
+            // Convert to JSON
+            const data = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+            
+            if (data.length < 2) {
+                showMessage('Excel file is empty or has no data', 'error');
+                return;
+            }
+            
+            // Get headers (first row)
+            const headers = data[0];
+            
+            // Find the Employee ID column (case insensitive)
+            const idColumnIndex = headers.findIndex(header => 
+                header && header.toString().toLowerCase().includes('id')
+            );
+            
+            if (idColumnIndex === -1) {
+                showMessage('No "ID" column found in Excel file', 'error');
+                return;
+            }
+            
+            // Search for employee
+            let employeeRow = null;
+            let rowIndex = -1;
+            
+            for (let i = 1; i < data.length; i++) {
+                const row = data[i];
+                if (row[idColumnIndex] && row[idColumnIndex].toString().trim() === empId) {
+                    employeeRow = row;
+                    rowIndex = i;
+                    break;
+                }
+            }
+            
+            if (!employeeRow) {
+                showMessage(`Employee with ID "${empId}" not found`, 'error');
+                employeeIdInput.classList.add('shake');
+                setTimeout(() => employeeIdInput.classList.remove('shake'), 500);
+                return;
+            }
+            
+            // Create employee object
+            currentEmployeeData = {
+                _rowIndex: rowIndex,
+                _empId: empId
+            };
+            
+            headers.forEach((header, index) => {
+                if (header) {
+                    currentEmployeeData[header] = employeeRow[index] || '';
+                }
+            });
+            
+            // Display employee info
+            displayEmployeeInfo(currentEmployeeData);
+            showMessage(`Employee found: ${empId}`, 'success');
+            
+            // Scroll to employee info
+            setTimeout(() => {
+                employeeInfo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 300);
+        }
+        
+        // Display employee information
+        function displayEmployeeInfo(employee) {
+            // Clear previous details
+            employeeDetails.innerHTML = '';
+            
+            // Create info grid
+            const grid = document.createElement('div');
+            grid.className = 'info-grid';
+            
+            // Add key information (first 8 columns or so)
+            const keys = Object.keys(employee).slice(0, 8);
+            
+            keys.forEach(key => {
+                if (key.startsWith('_')) return; // Skip internal keys
+                
+                if (employee[key] !== undefined && employee[key] !== null && employee[key] !== '') {
+                    const div = document.createElement('div');
+                    div.className = 'info-item';
+                    div.innerHTML = `
+                        <strong>${key}:</strong>
+                        <span>${employee[key]}</span>
+                    `;
+                    grid.appendChild(div);
+                }
+            });
+            
+            // Add total fields count
+            const totalDiv = document.createElement('div');
+            totalDiv.className = 'info-item total';
+            totalDiv.innerHTML = `
+                <strong>Total Fields Found:</strong>
+                <span>${Object.keys(employee).filter(k => !k.startsWith('_')).length} fields</span>
+            `;
+            grid.appendChild(totalDiv);
+            
+            employeeDetails.appendChild(grid);
+            employeeInfo.classList.add('show');
+        }
+        
+        // Hide employee info
+        function hideEmployeeInfo() {
+            employeeInfo.classList.remove('show');
+        }
+        
+        // Use the found employee data to fill Form 1
+        function useThisData() {
+            if (!currentEmployeeData) {
+                showMessage('No employee data to use', 'error');
+                return;
+            }
+            
+            // Save the raw employee data for Form 1 to use
+            localStorage.setItem('excelEmployeeData', JSON.stringify(currentEmployeeData));
+            localStorage.setItem('searchedEmployeeId', currentEmployeeData._empId);
+            
+            // Show success message
+            showMessage('Employee data saved! Redirecting to Form 1...', 'success');
+            
+            // Redirect to Form 1 after delay
+            setTimeout(() => {
+                window.location.href = 'form1.html';
+            }, 1500);
+        }
+        
+        // Check for saved data on page load
+        function checkForSavedData() {
+            const hasData = localStorage.getItem('form1Data');
+            const hasExcelData = localStorage.getItem('excelEmployeeData');
+            
+            if (hasData || hasExcelData) {
+                try {
+                    let applicantName = 'Unknown Applicant';
+                    
+                    if (hasData) {
+                        const data = JSON.parse(hasData);
+                        applicantName = data['1'] || data['field_1'] || applicantName;
+                    }
+                    
+                    if (hasExcelData) {
+                        const data = JSON.parse(hasExcelData);
+                        applicantName = data['field_1'] || applicantName;
+                    }
+                    
+                    const summary = document.createElement('div');
+                    summary.className = 'data-summary';
+                    summary.innerHTML = `
+                        <div class="summary-content">
+                            <i class="fas fa-database"></i>
+                            <span>Existing application found for: <strong>${applicantName}</strong></span>
+                            <button onclick="clearExistingData()" class="btn btn-sm btn-secondary">
+                                <i class="fas fa-trash"></i> Clear Data
+                            </button>
+                        </div>
+                    `;
+                    
+                    const homeMain = document.querySelector('.home-main');
+                    if (homeMain) {
+                        homeMain.insertBefore(summary, homeMain.firstChild);
+                    }
+                } catch (e) {
+                    console.log('Error loading saved data:', e);
+                }
+            }
+        }
+        
+        // Clear all existing data
+        function clearExistingData() {
+            if (confirm('Are you sure you want to clear all saved application data?')) {
+                localStorage.removeItem('form1Data');
+                localStorage.removeItem('excelEmployeeData');
+                localStorage.removeItem('searchedEmployeeId');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>

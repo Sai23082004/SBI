@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form 1: Annexure III Data Input Sheet - SBI Family Pension</title>
+    <style>
+        /* Reset and basic styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+      
+        body {
+            font-family: 'Times New Roman', serif;
+            font-size: 12pt;
+            line-height: 1.1;
+            color: #000000;
+            background: #ffffff;
+            padding: 10px;
+        }
+      
+        /* A4 Container */
+        .a4-container {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            padding: 15mm;
+            box-sizing: border-box;
+            position: relative;
+        }
+      
+        /* Hide placeholder numbers */
+        .form-input::placeholder {
+            color: transparent !important;
+            opacity: 0 !important;
+        }
+      
+        input::placeholder,
+        textarea::placeholder {
+            color: transparent !important;
+            opacity: 0 !important;
+        }
+      
+        /* Validation styling */
+        .form-input.error {
+            border-bottom: 2px solid #ff0000 !important;
+            background-color: #fff0f0 !important;
+        }
+      
+        .validation-message {
+            display: none;
+            color: #ff0000;
+            font-size: 9pt;
+            margin-top: 2px;
+            font-style: italic;
+        }
+      
+        .validation-message.show {
+            display: block;
+        }
+      
+        /* Secure field indicator */
+        .secure-field {
+            position: relative;
+        }
+      
+        .secure-field::after {
+            content: '🔒';
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 10pt;
+            opacity: 0.5;
+        }
+      
+        /* Session timeout warning */
+        .timeout-warning {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ffcc00;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 10000;
+            display: none;
+        }
+      
+        .timeout-warning.show {
+            display: block;
+            animation: pulse 2s infinite;
+        }
+      
+        @keyframes pulse {
+            0% { background-color: #ffcc00; }
+            50% { background-color: #ff9900; }
+            100% { background-color: #ffcc00; }
+        }
+      
+        /* Auto-logout overlay */
+        .auto-logout-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10001;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+      
+        .auto-logout-overlay.show {
+            display: flex;
+        }
+      
+        .logout-message {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+        }
+      
+        /* Data sensitivity warning */
+        .sensitivity-warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            color: #856404;
+        }
+      
+        @media print {
+            body {
+                padding: 0;
+                margin: 0;
+                background: white;
+            }
+          
+            .a4-container {
+                width: 210mm;
+                height: 297mm;
+                margin: 0;
+                padding: 15mm;
+                box-shadow: none;
+                page-break-after: always;
+            }
+          
+            .no-print {
+                display: none !important;
+            }
+          
+            .form-input::placeholder {
+                color: transparent !important;
+                opacity: 0 !important;
+            }
+          
+            input::placeholder,
+            textarea::placeholder {
+                color: transparent !important;
+                opacity: 0 !important;
+            }
+        }
+      
+        /* Form Header */
+        .form-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #000000;
+        }
+      
+        .form-header h1 {
+            font-size: 16pt;
+            font-weight: bold;
+            margin: 5px 0;
+            text-decoration: underline;
+        }
+      
+        .form-header h2 {
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+      
+        /* EXACT TABLE STYLING */
+        .form-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 2px solid #000000;
+            margin: 0;
+            table-layout: fixed;
+        }
+      
+        .form-table th,
+        .form-table td {
+            border: 1px solid #000000;
+            padding: 6px 8px;
+            vertical-align: top;
+            font-size: 11pt;
+            line-height: 1.2;
+        }
+      
+        /* Column widths exactly as in document */
+        .form-table th {
+            width: 35%;
+            font-weight: normal;
+            text-align: left;
+            background-color: transparent !important;
+            color: #000000;
+            border-right: 2px solid #000000;
+        }
+      
+        .form-table td {
+            width: 65%;
+            border-left: 2px solid #000000;
+        }
+      
+        /* Section headers */
+        .section-header th,
+        .section-header td {
+            background-color: #f0f0f0 !important;
+            font-weight: bold;
+            text-align: center !important;
+            padding: 10px 8px;
+            border-top: 2px solid #000000;
+            border-bottom: 2px solid #000000;
+        }
+      
+        .section-header td {
+            width: 100%;
+        }
+      
+        /* Input fields */
+        .form-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: 'Times New Roman', serif;
+            font-size: 11pt;
+            color: #000000;
+            padding: 2px 4px;
+            margin: 0;
+            display: block;
+            min-height: 22px;
+            line-height: 1.2;
+            border-bottom: 1px solid #cccccc;
+        }
+      
+        .form-input:focus {
+            background-color: #ffffcc;
+            border-bottom: 2px solid #0066cc;
+        }
+      
+        /* Auto-filled fields in BOLD */
+        .auto-filled {
+            font-weight: bold !important;
+            color: #000000 !important;
+            background-color: #f5f5f5 !important;
+        }
+      
+        /* Checkbox styling */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 4px 0;
+        }
+      
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+      
+        .checkbox-item input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+        }
+      
+        /* Action Buttons (non-printable) */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+      
+        .btn {
+            padding: 8px 16px;
+            font-size: 11pt;
+            border: 1px solid #000000;
+            background: #f0f0f0;
+            cursor: pointer;
+            font-family: 'Times New Roman', serif;
+        }
+      
+        .btn:hover {
+            background: #e0e0e0;
+        }
+      
+        /* Status message */
+        .status-message {
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #000000;
+            background: #f8f8f8;
+            display: none;
+        }
+      
+        .status-message.show {
+            display: block;
+        }
+      
+        /* Watermark */
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 80px;
+            color: rgba(0, 0, 0, 0.1);
+            z-index: -1;
+            font-weight: bold;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+      
+        /* Page number */
+        .page-number {
+            position: absolute;
+            bottom: 10mm;
+            right: 15mm;
+            font-size: 10pt;
+            font-style: italic;
+        }
+      
+        /* Special input for numbers/amounts */
+        .amount-input {
+            text-align: left;
+            font-family: 'Courier New', monospace;
+        }
+      
+        /* Date inputs */
+        .date-input {
+            text-align: center;
+            min-width: 100px;
+        }
+      
+        /* Responsive for screen */
+        @media screen and (max-width: 240mm) {
+            body {
+                background: #f0f0f0;
+            }
+          
+            .a4-container {
+                box-shadow: 0 0 10px rgba(0,0,0,0.2);
+                margin: 20px auto;
+            }
+        }
+      
+        /* ===== SKY BLUE BACKGROUND FOR PAGE ===== */
+        @media screen {
+            body {
+                background: linear-gradient(135deg, #b4f3fe 0%, #4eceeb 100%) !important;
+                min-height: 100vh;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+          
+            /* Center the A4 container */
+            .a4-container {
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+                border: 1px solid #7dd3fc;
+            }
+        }
+      
+        /* ===== BLUE GLOWING BUTTONS IN FOOTER ===== */
+        .action-buttons {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3);
+            border: 2px solid #7dd3fc;
+            position: relative;
+            overflow: hidden;
+        }
+        .action-buttons::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #3b82f6, #7dd3fc, #3b82f6, #7dd3fc);
+            z-index: -1;
+            filter: blur(10px);
+            animation: glowing 3s linear infinite;
+        }
+        @keyframes glowing {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+        .action-buttons .btn {
+            background: white;
+            color: #1e3a8a;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13pt;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+            min-width: 140px;
+            text-align: center;
+        }
+        .action-buttons .btn:hover {
+            background: #e0f2fe;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+            color: #1e40af;
+        }
+        .action-buttons .btn:active {
+            transform: translateY(-1px);
+        }
+        /* Status message styling */
+        .status-message {
+            background: rgba(255, 255, 255, 0.9);
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+      
+        /* Sensitive data fields */
+        .sensitive-data {
+            background-color: transparent !important;
+        }
+      
+        /* Audit log notification */
+        .audit-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+        }
+      
+        .audit-notification.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+      
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Data Sensitivity Warning -->
+    <div class="sensitivity-warning no-print">
+        ⚠️ CONFIDENTIAL DATA - This form contains sensitive personal information. Ensure proper handling and storage.
+    </div>
+  
+    <!-- Session Timeout Warning -->
+    <div id="timeoutWarning" class="timeout-warning no-print">
+        ⏳ Session will expire in <span id="countdown">60</span> seconds
+    </div>
+  
+    <!-- Auto-logout Overlay -->
+    <div id="autoLogoutOverlay" class="auto-logout-overlay no-print">
+        <div class="logout-message">
+            <h3>🔒 Session Expired</h3>
+            <p>Your session has been terminated due to inactivity.</p>
+            <p>All unsaved data has been securely cleared.</p>
+            <button onclick="location.reload()" class="btn" style="margin-top: 20px;">
+                Start New Session
+            </button>
+        </div>
+    </div>
+  
+    <!-- Audit Notification -->
+    <div id="auditNotification" class="audit-notification no-print">
+        📝 Activity logged
+    </div>
+    <!-- A4 Form Container -->
+    <div class="a4-container">
+        <div class="watermark no-print">SBI FAMILY PENSION</div>
+      
+        <!-- Form Header -->
+        <div class="form-header">
+            <h1>ANNEXURE III DATA INPUT SHEET</h1>
+            <h2>STATE BANK OF INDIA - FAMILY PENSION PROCESSING</h2>
+            <p style="font-size: 11pt; margin-top: 5px;">
+                Employee ID: <span id="currentEmployeeId" style="font-weight: bold;">Not Loaded</span>
+                <br>
+                <span id="sessionTimer" style="font-size: 9pt; color: #666;">Session active</span>
+            </p>
+        </div>
+        <!-- Main Form -->
+        <form id="form1Data">
+            <table class="form-table">
+                <!-- Section 1: APPLICANT / BENEFICIARY DETAILS -->
+                <tr class="section-header">
+                    <td colspan="2">1. APPLICANT / BENEFICIARY DETAILS</td>
+                </tr>
+              
+                <tr>
+                    <th>Name of the applicant</th>
+                    <td>
+                        <input type="text"
+                               class="form-input sensitive-data"
+                               id="field_1"
+                               data-field="1"
+                               data-type="name"
+                               maxlength="100"
+                               oninput="validateName(this)"
+                               placeholder="Enter full name">
+                        <div class="validation-message" id="field_1_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Date of birth of applicant</th>
+                    <td>
+                        <input type="date"
+                               class="form-input date-input sensitive-data"
+                               id="field_1A"
+                               data-field="1A"
+                               data-type="date"
+                               max="31-12-2040"
+                               min="01-01-1900"
+                               onchange="calculateAge(); validateDate(this)"
+                               placeholder="YYYY-MM-DD">
+                        <div class="validation-message" id="field_1A_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Age</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_1B"
+                               data-field="1B"
+                               data-type="age"
+                               readonly
+                               placeholder="Calculated automatically">
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Pension Account No</th>
+                    <td>
+                        <input type="text"
+                               class="form-input sensitive-data secure-field"
+                               id="field_1C"
+                               data-field="1C"
+                               data-type="account"
+                               maxlength="20"
+                               oninput="validateAccountNumber(this)"
+                               placeholder="Enter account number">
+                        <div class="validation-message" id="field_1C_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Branch</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_1D"
+                               data-field="1D"
+                               data-type="text"
+                               maxlength="100"
+                               oninput="validateTextField(this)"
+                               placeholder="Enter branch name">
+                        <div class="validation-message" id="field_1D_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Branch Code No.</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_1E"
+                               data-field="1E"
+                               data-type="numeric"
+                               maxlength="10"
+                               oninput="validateNumeric(this)"
+                               placeholder="Enter branch code">
+                        <div class="validation-message" id="field_1E_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Mobile No.(s)</th>
+                    <td>
+                        <input type="tel"
+                               class="form-input sensitive-data secure-field"
+                               id="field_1F"
+                               data-field="1F"
+                               data-type="phone"
+                               maxlength="10"
+                               oninput="validatePhoneNumber(this)"
+                               placeholder="Enter 10-digit mobile number">
+                        <div class="validation-message" id="field_1F_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Email ID</th>
+                    <td>
+                        <input type="email"
+                               class="form-input sensitive-data"
+                               id="field_1G"
+                               data-field="1G"
+                               data-type="email"
+                               maxlength="100"
+                               oninput="validateEmail(this)"
+                               placeholder="Enter email address">
+                        <div class="validation-message" id="field_1G_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Address -- Door No. & Land mark</th>
+                    <td>
+                        <input type="text"
+                               class="form-input sensitive-data"
+                               id="field_1H"
+                               data-field="1H"
+                               data-type="address"
+                               maxlength="200"
+                               oninput="validateAddress(this)"
+                               placeholder="Enter door number and landmark">
+                        <div class="validation-message" id="field_1H_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Street</th>
+                    <td>
+                        <input type="text"
+                               class="form-input sensitive-data"
+                               id="field_1I"
+                               data-field="1I"
+                               data-type="address"
+                               maxlength="200"
+                               oninput="validateAddress(this)"
+                               placeholder="Enter street name">
+                        <div class="validation-message" id="field_1I_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Town/Place</th>
+                    <td>
+                        <input type="text"
+                               class="form-input sensitive-data"
+                               id="field_1J"
+                               data-field="1J"
+                               data-type="text"
+                               maxlength="100"
+                               oninput="validateTextField(this)"
+                               placeholder="Enter town/city">
+                        <div class="validation-message" id="field_1J_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>District</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_1K"
+                               data-field="1K"
+                               data-type="text"
+                               maxlength="50"
+                               oninput="validateTextField(this)"
+                               placeholder="Enter district">
+                        <div class="validation-message" id="field_1K_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>PIN Code</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_1L"
+                               data-field="1L"
+                               data-type="pincode"
+                               maxlength="6"
+                               oninput="validatePincode(this)"
+                               placeholder="Enter 6-digit PIN code">
+                        <div class="validation-message" id="field_1L_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Occupation</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_1M"
+                               data-field="1M"
+                               data-type="text"
+                               maxlength="50"
+                               oninput="validateTextField(this)"
+                               placeholder="Enter occupation">
+                        <div class="validation-message" id="field_1M_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Income</th>
+                    <td>
+                        <input type="text"
+                               class="form-input amount-input sensitive-data"
+                               id="field_1N"
+                               data-field="1N"
+                               data-type="amount"
+                               oninput="validateAmount(this)"
+                               placeholder="Enter monthly income">
+                        <div class="validation-message" id="field_1N_error"></div>
+                    </td>
+                </tr>
+                <!-- Section 2: DECEASED EMPLOYEE / PENSIONER DETAILS -->
+                <tr class="section-header">
+                    <td colspan="2">2. DECEASED EMPLOYEE / PENSIONER DETAILS</td>
+                </tr>
+              
+                <tr>
+                    <th>Name of the deceased employee/<br>Pensioner of the Bank</th>
+                    <td>
+                        <input type="text"
+                               class="form-input sensitive-data"
+                               id="field_2"
+                               data-field="2"
+                               data-type="name"
+                               maxlength="100"
+                               oninput="validateName(this)"
+                               placeholder="Enter full name">
+                        <div class="validation-message" id="field_2_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Pension Account No</th>
+                    <td>
+                        <input type="text"
+                               class="form-input sensitive-data secure-field"
+                               id="field_2B"
+                               data-field="2B"
+                               data-type="account"
+                               maxlength="20"
+                               oninput="validateAccountNumber(this)"
+                               placeholder="Enter pension account number">
+                        <div class="validation-message" id="field_2B_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Branch</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_2C"
+                               data-field="2C"
+                               data-type="text"
+                               maxlength="100"
+                               oninput="validateTextField(this)"
+                               placeholder="Enter branch name">
+                        <div class="validation-message" id="field_2C_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Branch Code No.</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_2D"
+                               data-field="2D"
+                               data-type="numeric"
+                               maxlength="10"
+                               oninput="validateNumeric(this)"
+                               placeholder="Enter branch code">
+                        <div class="validation-message" id="field_2D_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>P.F. No.</th>
+                    <td>
+                        <input type="text"
+                               class="form-input sensitive-data secure-field"
+                               id="field_2E"
+                               data-field="2E"
+                               data-type="alphanumeric"
+                               maxlength="20"
+                               oninput="validateAlphanumeric(this)"
+                               placeholder="Enter PF number">
+                        <div class="validation-message" id="field_2E_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Date of death</th>
+                    <td>
+                        <input type="date"
+                               class="form-input date-input sensitive-data"
+                               id="field_2F"
+                               data-field="2F"
+                               data-type="date"
+                               max="31-12-2040"
+                               min="01-01-1900"
+                               onchange="validateDate(this)"
+                               placeholder="YYYY-MM-DD">
+                        <div class="validation-message" id="field_2F_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Died due to</th>
+                    <td>
+                        <input type="text"
+                               class="form-input sensitive-data"
+                               id="field_2G"
+                               data-field="2G"
+                               data-type="text"
+                               maxlength="100"
+                               oninput="validateTextField(this)"
+                               placeholder="Enter cause of death">
+                        <div class="validation-message" id="field_2G_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Date of birth of deceased</th>
+                    <td>
+                        <input type="date"
+                               class="form-input date-input sensitive-data"
+                               id="field_2H_deceased"
+                               data-field="2H_deceased"
+                               data-type="date"
+                               max="31-12-2040"
+                               min="01-01-1900"
+                               onchange="validateDate(this)"
+                               placeholder="YYYY-MM-DD">
+                        <div class="validation-message" id="field_2H_error"></div>
+                    </td>
+                </tr>
+                <!-- Section 3: PENSION PAYING BRANCH DETAILS -->
+                <tr class="section-header">
+                    <td colspan="2">3. PENSION PAYING BRANCH DETAILS</td>
+                </tr>
+              
+                <tr>
+                    <th>Pension Paying Branch Name</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_3"
+                               data-field="3"
+                               data-type="text"
+                               maxlength="100"
+                               oninput="validateTextField(this)"
+                               placeholder="Enter branch name">
+                        <div class="validation-message" id="field_3_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Branch Code</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_3A"
+                               data-field="3A"
+                               data-type="numeric"
+                               maxlength="10"
+                               oninput="validateNumeric(this)"
+                               placeholder="Enter branch code">
+                        <div class="validation-message" id="field_3A_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Branch Address -- D. No. Street</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_3B"
+                               data-field="3B"
+                               data-type="address"
+                               maxlength="200"
+                               oninput="validateAddress(this)"
+                               placeholder="Enter door number and street">
+                        <div class="validation-message" id="field_3B_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Street -- 1</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_3C"
+                               data-field="3C"
+                               data-type="address"
+                               maxlength="200"
+                               oninput="validateAddress(this)"
+                               placeholder="Enter street details">
+                        <div class="validation-message" id="field_3C_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Place</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_3D"
+                               data-field="3D"
+                               data-type="text"
+                               maxlength="100"
+                               oninput="validateTextField(this)"
+                               placeholder="Enter place/city">
+                        <div class="validation-message" id="field_3D_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>District</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_3E"
+                               data-field="3E"
+                               data-type="text"
+                               maxlength="50"
+                               oninput="validateTextField(this)"
+                               placeholder="Enter district">
+                        <div class="validation-message" id="field_3E_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>PIN Code</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_3F"
+                               data-field="3F"
+                               data-type="pincode"
+                               maxlength="6"
+                               oninput="validatePincode(this)"
+                               placeholder="Enter 6-digit PIN code">
+                        <div class="validation-message" id="field_3F_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Phone -- STD Code</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_3G"
+                               data-field="3G"
+                               data-type="numeric"
+                               maxlength="5"
+                               oninput="validateNumeric(this)"
+                               placeholder="Enter STD code">
+                        <div class="validation-message" id="field_3G_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>No.</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_3H"
+                               data-field="3H"
+                               data-type="numeric"
+                               maxlength="10"
+                               oninput="validateNumeric(this)"
+                               placeholder="Enter phone number">
+                        <div class="validation-message" id="field_3H_error"></div>
+                    </td>
+                </tr>
+                <!-- Section 4: CM (HR) ADDRESS -->
+                <tr class="section-header">
+                    <td colspan="2">4. CM (HR) ADDRESS</td>
+                </tr>
+              
+                <tr>
+                    <th>CM (HR) Address -- D. No. Street</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_4"
+                               data-field="4"
+                               data-type="address"
+                               maxlength="200"
+                               oninput="validateAddress(this)"
+                               placeholder="Enter door number and street">
+                        <div class="validation-message" id="field_4_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Street -- 1</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_4A"
+                               data-field="4A"
+                               data-type="address"
+                               maxlength="200"
+                               oninput="validateAddress(this)"
+                               placeholder="Enter street details">
+                        <div class="validation-message" id="field_4A_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Place</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_4B"
+                               data-field="4B"
+                               data-type="text"
+                               maxlength="100"
+                               oninput="validateTextField(this)"
+                               placeholder="Enter place/city">
+                        <div class="validation-message" id="field_4B_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>District</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_4C"
+                               data-field="4C"
+                               data-type="text"
+                               maxlength="50"
+                               oninput="validateTextField(this)"
+                               placeholder="Enter district">
+                        <div class="validation-message" id="field_4C_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>PIN Code</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_4D"
+                               data-field="4D"
+                               data-type="pincode"
+                               maxlength="6"
+                               oninput="validatePincode(this)"
+                               placeholder="Enter 6-digit PIN code">
+                        <div class="validation-message" id="field_4D_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Phone -- Mobile</th>
+                    <td>
+                        <input type="tel"
+                               class="form-input sensitive-data secure-field"
+                               id="field_4E"
+                               data-field="4E"
+                               data-type="phone"
+                               maxlength="10"
+                               oninput="validatePhoneNumber(this)"
+                               placeholder="Enter 10-digit mobile number">
+                        <div class="validation-message" id="field_4E_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Email</th>
+                    <td>
+                        <input type="email"
+                               class="form-input sensitive-data"
+                               id="field_4F"
+                               data-field="4F"
+                               data-type="email"
+                               maxlength="100"
+                               oninput="validateEmail(this)"
+                               placeholder="Enter email address">
+                        <div class="validation-message" id="field_4F_error"></div>
+                    </td>
+                </tr>
+                <!-- Section 5: PLACE OF EXECUTION -->
+                <tr class="section-header">
+                    <td colspan="2">5. PLACE OF EXECUTION</td>
+                </tr>
+              
+                <tr>
+                    <th>Place of Execution</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_5"
+                               data-field="5"
+                               data-type="text"
+                               maxlength="100"
+                               oninput="validateTextField(this)"
+                               placeholder="Enter place of execution">
+                        <div class="validation-message" id="field_5_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Date</th>
+                    <td>
+                        <input type="date"
+                               class="form-input date-input"
+                               id="field_5A"
+                               data-field="5A"
+                               data-type="date"
+                               max="31-12-2040"
+                               min="01-01-1900"
+                               onchange="validateDate(this)"
+                               placeholder="YYYY-MM-DD">
+                        <div class="validation-message" id="field_5A_error"></div>
+                    </td>
+                </tr>
+                <!-- Section 6: LIFE MEMBERSHIP -->
+                <tr class="section-header">
+                    <td colspan="2">6. LIFE MEMBERSHIP</td>
+                </tr>
+              
+                <tr>
+                    <th>Life Membership No</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_6"
+                               data-field="6"
+                               data-type="alphanumeric"
+                               maxlength="20"
+                               oninput="validateAlphanumeric(this)"
+                               placeholder="Enter membership number">
+                        <div class="validation-message" id="field_6_error"></div>
+                    </td>
+                </tr>
+                <!-- Section 7: NOMINEE DETAILS -->
+                <tr class="section-header">
+                    <td colspan="2">7. NOMINEE DETAILS</td>
+                </tr>
+              
+                <tr>
+                    <th>Nominee Name</th>
+                    <td>
+                        <input type="text"
+                               class="form-input sensitive-data"
+                               id="field_7"
+                               data-field="7"
+                               data-type="name"
+                               maxlength="100"
+                               oninput="validateName(this)"
+                               placeholder="Enter nominee full name">
+                        <div class="validation-message" id="field_7_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>S/o D/o W/o</th>
+                    <td>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="field_7A_son" name="relation" value="S/o">
+                                <label for="field_7A_son">S/o</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="field_7A_daughter" name="relation" value="D/o">
+                                <label for="field_7A_daughter">D/o</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="field_7A_wife" name="relation" value="W/o">
+                                <label for="field_7A_wife">W/o</label>
+                            </div>
+                        </div>
+                        <input type="text"
+                               class="form-input sensitive-data"
+                               id="field_7A_name"
+                               data-field="7A_name"
+                               data-type="name"
+                               maxlength="100"
+                               oninput="validateName(this)"
+                               placeholder="Enter parent/spouse name"
+                               style="margin-top: 5px;">
+                        <div class="validation-message" id="field_7A_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Date of Birth</th>
+                    <td>
+                        <input type="date"
+                               class="form-input date-input sensitive-data"
+                               id="field_7B"
+                               data-field="7B"
+                               data-type="date"
+                               max="31-12-2040"
+                               min="01-01-1900"
+                               onchange="validateDate(this)"
+                               placeholder="YYYY-MM-DD">
+                        <div class="validation-message" id="field_7B_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Relationship</th>
+                    <td>
+                        <input type="text"
+                               class="form-input"
+                               id="field_7C"
+                               data-field="7C"
+                               data-type="text"
+                               maxlength="50"
+                               oninput="validateTextField(this)"
+                               placeholder="Enter relationship with deceased">
+                        <div class="validation-message" id="field_7C_error"></div>
+                    </td>
+                </tr>
+              
+                <tr>
+                    <th>Address</th>
+                    <td>
+                        <textarea
+                            class="form-input sensitive-data"
+                            id="field_7D"
+                            data-field="7D"
+                            data-type="address"
+                            maxlength="500"
+                            rows="3"
+                            oninput="validateAddress(this)"
+                            placeholder="Enter nominee address"
+                            style="resize: vertical; min-height: 60px;"></textarea>
+                        <div class="validation-message" id="field_7D_error"></div>
+                    </td>
+                </tr>
+                <!-- Section 8: INDIVIDUAL LOAN DETAILS -->
+               <!-- Section 8: INDIVIDUAL & HOUSING LOAN DETAILS -->
+                <tr class="section-header">
+                    <td colspan="2">8. INDIVIDUAL & HOUSING LOAN DETAILS</td>
+                </tr>
+
+                <tr>
+                    <th>Individual Loan -- A/c No.</th>
+                    <td>
+                        <input type="text"
+                            class="form-input sensitive-data secure-field"
+                            id="field_2H"
+                            data-field="2H"
+                            data-type="account"
+                            maxlength="20"
+                            oninput="validateAccountNumber(this)"
+                            placeholder="Enter individual loan account number">
+                        <div class="validation-message" id="field_2H_error"></div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Outstandings</th>
+                    <td>
+                        <input type="text"
+                            class="form-input amount-input sensitive-data"
+                            id="field_2I"
+                            data-field="2I"
+                            data-type="amount"
+                            oninput="validateAmount(this)"
+                            placeholder="Enter outstanding amount">
+                        <div class="validation-message" id="field_2I_error"></div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>(2) A/c No.</th>
+                    <td>
+                        <input type="text"
+                            class="form-input sensitive-data secure-field"
+                            id="field_2J"
+                            data-field="2J"
+                            data-type="account"
+                            maxlength="20"
+                            oninput="validateAccountNumber(this)"
+                            placeholder="Enter second loan account number">
+                        <div class="validation-message" id="field_2J_error"></div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Outstandings</th>
+                    <td>
+                        <input type="text"
+                            class="form-input amount-input sensitive-data"
+                            id="field_2K"
+                            data-field="2K"
+                            data-type="amount"
+                            oninput="validateAmount(this)"
+                            placeholder="Enter second loan outstanding amount">
+                        <div class="validation-message" id="field_2K_error"></div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Housing Loan Branch Name</th>
+                    <td>
+                        <input type="text"
+                            class="form-input"
+                            id="field_2L"
+                            data-field="2L"
+                            data-type="text"
+                            maxlength="100"
+                            oninput="validateTextField(this)"
+                            placeholder="Enter housing loan branch name">
+                        <div class="validation-message" id="field_2L_error"></div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Branch Code</th>
+                    <td>
+                        <input type="text"
+                            class="form-input"
+                            id="field_2M"
+                            data-field="2M"
+                            data-type="numeric"
+                            maxlength="10"
+                            oninput="validateNumeric(this)"
+                            placeholder="Enter branch code">
+                        <div class="validation-message" id="field_2M_error"></div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Branch Address -- D.No. Street</th>
+                    <td>
+                        <input type="text"
+                            class="form-input"
+                            id="field_2N"
+                            data-field="2N"
+                            data-type="address"
+                            maxlength="200"
+                            oninput="validateAddress(this)"
+                            placeholder="Enter branch address">
+                        <div class="validation-message" id="field_2N_error"></div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Street -- 1</th>
+                    <td>
+                        <input type="text"
+                            class="form-input"
+                            id="field_2O"
+                            data-field="2O"
+                            data-type="address"
+                            maxlength="200"
+                            oninput="validateAddress(this)"
+                            placeholder="Enter street details">
+                        <div class="validation-message" id="field_20_error"></div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Place</th>
+                    <td>
+                        <input type="text"
+                            class="form-input"
+                            id="field_2P"
+                            data-field="2P"
+                            data-type="text"
+                            maxlength="100"
+                            oninput="validateTextField(this)"
+                            placeholder="Enter place/city">
+                        <div class="validation-message" id="field_2P_error"></div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>District</th>
+                    <td>
+                        <input type="text"
+                            class="form-input"
+                            id="field_2Q"
+                            data-field="2Q"
+                            data-type="text"
+                            maxlength="50"
+                            oninput="validateTextField(this)"
+                            placeholder="Enter district">
+                        <div class="validation-message" id="field_2Q_error"></div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>PIN Code</th>
+                    <td>
+                        <input type="text"
+                            class="form-input"
+                            id="field_2R"
+                            data-field="2R"
+                            data-type="pincode"
+                            maxlength="6"
+                            oninput="validatePincode(this)"
+                            placeholder="Enter 6-digit PIN code">
+                        <div class="validation-message" id="field_2R_error"></div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Phone -- STD Code</th>
+                    <td>
+                        <input type="text"
+                            class="form-input"
+                            id="field_2S"
+                            data-field="2S"
+                            data-type="numeric"
+                            maxlength="5"
+                            oninput="validateNumeric(this)"
+                            placeholder="Enter STD code">
+                        <div class="validation-message" id="field_2S_error"></div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>No.</th>
+                    <td>
+                        <input type="text"
+                            class="form-input"
+                            id="field_2T"
+                            data-field="2T"
+                            data-type="numeric"
+                            maxlength="10"
+                            oninput="validateNumeric(this)"
+                            placeholder="Enter phone number">
+                        <div class="validation-message" id="field_2T_error"></div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Email</th>
+                    <td>
+                        <input type="email"
+                            class="form-input"
+                            id="field_2U"
+                            data-field="2U"
+                            data-type="email"
+                            maxlength="100"
+                            oninput="validateEmail(this)"
+                            placeholder="Enter email address">
+                        <div class="validation-message" id="field_2U_error"></div>
+                    </td>
+                </tr>
+                <!-- Section 9: SBI LIFE OFFICE ADDRESS -->
+                <tr class="section-header">
+                    <td colspan="2">9. SBI LIFE OFFICE ADDRESS</td>
+                </tr>
+
+                <tr>
+                    <th>SBI Life Office Address</th>
+                    <td>
+                        <textarea
+                            class="form-input"
+                            id="field_8"
+                            data-field="8"
+                            data-type="address"
+                            maxlength="500"
+                            rows="3"
+                            oninput="validateAddress(this)"
+                            placeholder="Enter SBI Life office address"
+                            style="resize: vertical; min-height: 60px;"></textarea>
+                        <div class="validation-message" id="field_8_error"></div>
+                    </td>
+                </tr>
+              
+            </table>
+        </form>
+        <!-- Page Number -->
+        <div class="page-number">Page 1 of 1</div>
+    </div>
+    <!-- Action Buttons (non-printable) -->
+    <div class="action-buttons no-print">
+        <button class="btn" onclick="validateAndPrint()">🖨️ Print Form</button>
+        <button class="btn" onclick="validateAndSave()">💾 Save Data</button>
+        <button class="btn" onclick="validateAndNavigate('form2')">➡️ Go to Form 2</button>
+        <button class="btn" onclick="secureClearForm()">🗑️ Clear Form</button>
+        <button class="btn" onclick="secureGoHome()">🏠 Back to Home</button>
+        <button class="btn" onclick="validateAllFields()">✓ Validate All</button>
+    </div>
+    <!-- Status Message -->
+    <div id="statusMessage" class="status-message no-print">
+        Form 1 loaded. Fill data or edit auto-filled fields.
+    </div>
+   <script>
+    // Security and Validation Configuration
+    const SECURITY_CONFIG = {
+        sessionTimeout: 15 * 60 * 1000, // 15 minutes in milliseconds
+        warningTime: 60, // Show warning 60 seconds before timeout
+        auditLogging: true,
+        encryption: false, // Would require server-side implementation
+        maxFileSize: 5 * 1024 * 1024, // 5MB
+        allowedFileTypes: ['pdf', 'jpg', 'jpeg', 'png'],
+        validationRules: {
+            name: /^[A-Za-z\s\.\-']+$/,
+            phone: /^[6-9]\d{9}$/,
+            email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+            pincode: /^\d{6}$/,
+            account: /^\d{10,20}$/,
+            numeric: /^\d+$/,
+            amount: /^\d+(\.\d{1,2})?$/,
+            alphanumeric: /^[A-Za-z0-9]+$/
+        }
+    };
+
+    function validateAlphanumeric(input) {
+        const value = input.value.trim();
+        const errorElement = document.getElementById(input.id + '_error');
+      
+        if (!value) {
+            clearError(input, errorElement);
+            return true;
+        }
+      
+        if (!SECURITY_CONFIG.validationRules.alphanumeric.test(value)) {
+            showError(input, errorElement, 'Only letters and numbers allowed');
+            return false;
+        }
+      
+        clearError(input, errorElement);
+        return true;
+    }
+
+    function getValidatorForType(type) {
+        const validators = {
+            'name': validateName,
+            'phone': validatePhoneNumber,
+            'email': validateEmail,
+            'account': validateAccountNumber,
+            'pincode': validatePincode,
+            'date': validateDate,
+            'amount': validateAmount,
+            'numeric': validateNumeric,
+            'text': validateTextField,
+            'address': validateAddress,
+            'alphanumeric': validateAlphanumeric
+        };
+        return validators[type];
+    }
+
+    // Session Management
+    let sessionTimer;
+    let warningTimer;
+    let lastActivity = Date.now();
+    let auditLog = [];
+
+    // DOM Elements
+    const statusMessage = document.getElementById('statusMessage');
+    const currentEmployeeId = document.getElementById('currentEmployeeId');
+    const sessionTimerDisplay = document.getElementById('sessionTimer');
+    const timeoutWarning = document.getElementById('timeoutWarning');
+    const autoLogoutOverlay = document.getElementById('autoLogoutOverlay');
+    const auditNotification = document.getElementById('auditNotification');
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeSession();
+        loadFormData();
+        showStatus('Form 1 loaded. Fill data or edit auto-filled fields.');
+      
+        // Auto-fill today's date for execution date
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('field_5A').value = today;
+        document.getElementById('field_5A').classList.add('auto-filled');
+      
+        // Track user activity
+        document.addEventListener('mousemove', resetSessionTimer);
+        document.addEventListener('keypress', resetSessionTimer);
+        document.addEventListener('click', resetSessionTimer);
+      
+        // Log initial access
+        logAudit('PAGE_ACCESS', 'Form 1 accessed');
+    });
+
+    // ===================== SESSION MANAGEMENT =====================
+    function initializeSession() {
+        lastActivity = Date.now();
+        startSessionTimer();
+        updateSessionTimerDisplay();
+    }
+
+    function resetSessionTimer() {
+        lastActivity = Date.now();
+        clearTimeout(sessionTimer);
+        clearTimeout(warningTimer);
+        startSessionTimer();
+        timeoutWarning.classList.remove('show');
+    }
+
+    function startSessionTimer() {
+        sessionTimer = setTimeout(() => {
+            showTimeoutWarning();
+        }, SECURITY_CONFIG.sessionTimeout - (SECURITY_CONFIG.warningTime * 1000));
+    }
+
+    function showTimeoutWarning() {
+        timeoutWarning.classList.add('show');
+        let countdown = SECURITY_CONFIG.warningTime;
+        const countdownElement = document.getElementById('countdown');
+        countdownElement.textContent = countdown;
+      
+        warningTimer = setInterval(() => {
+            countdown--;
+            countdownElement.textContent = countdown;
+          
+            if (countdown <= 0) {
+                clearInterval(warningTimer);
+                autoLogout();
+            }
+        }, 1000);
+    }
+
+    function autoLogout() {
+        // Clear all sensitive data
+        secureClearForm();
+        localStorage.removeItem('form1Data');
+        localStorage.removeItem('form1EmployeeId');
+      
+        // Show logout overlay
+        autoLogoutOverlay.classList.add('show');
+      
+        // Log logout event
+        logAudit('SESSION_TIMEOUT', 'Session terminated due to inactivity');
+    }
+
+    function updateSessionTimerDisplay() {
+        const now = Date.now();
+        const elapsed = now - lastActivity;
+        const remaining = SECURITY_CONFIG.sessionTimeout - elapsed;
+      
+        if (remaining > 0) {
+            const minutes = Math.floor(remaining / 60000);
+            const seconds = Math.floor((remaining % 60000) / 1000);
+            sessionTimerDisplay.textContent = `Session expires in: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+            sessionTimerDisplay.style.color = remaining < 300000 ? '#ff0000' : '#666';
+        }
+      
+        setTimeout(updateSessionTimerDisplay, 1000);
+    }
+
+    // ===================== VALIDATION FUNCTIONS =====================
+    function validateName(input) {
+        const value = input.value.trim();
+        const errorElement = document.getElementById(input.id + '_error');
+      
+        if (!value) {
+            clearError(input, errorElement);
+            return true;
+        }
+      
+        if (!SECURITY_CONFIG.validationRules.name.test(value)) {
+            showError(input, errorElement, 'Only letters, spaces, dots, hyphens and apostrophes allowed');
+            return false;
+        }
+      
+        if (value.length < 2) {
+            showError(input, errorElement, 'Name must be at least 2 characters');
+            return false;
+        }
+      
+        if (value.length > 100) {
+            showError(input, errorElement, 'Name cannot exceed 100 characters');
+            return false;
+        }
+      
+        clearError(input, errorElement);
+        return true;
+    }
+
+    function validatePhoneNumber(input) {
+        const value = input.value.trim().replace(/\D/g, '');
+        input.value = value; // Auto-format to remove non-digits
+        const errorElement = document.getElementById(input.id + '_error');
+      
+        if (!value) {
+            clearError(input, errorElement);
+            return true;
+        }
+      
+        if (!SECURITY_CONFIG.validationRules.phone.test(value)) {
+            showError(input, errorElement, 'Enter a valid 10-digit Indian mobile number');
+            return false;
+        }
+      
+        clearError(input, errorElement);
+        return true;
+    }
+
+    function validateEmail(input) {
+        const value = input.value.trim();
+        const errorElement = document.getElementById(input.id + '_error');
+      
+        if (!value) {
+            clearError(input, errorElement);
+            return true;
+        }
+      
+        if (!SECURITY_CONFIG.validationRules.email.test(value)) {
+            showError(input, errorElement, 'Enter a valid email address');
+            return false;
+        }
+      
+        clearError(input, errorElement);
+        return true;
+    }
+
+    function validateAccountNumber(input) {
+        const value = input.value.trim().replace(/\D/g, '');
+        input.value = value; // Auto-format to remove non-digits
+        const errorElement = document.getElementById(input.id + '_error');
+      
+        if (!value) {
+            clearError(input, errorElement);
+            return true;
+        }
+      
+        if (!SECURITY_CONFIG.validationRules.account.test(value)) {
+            showError(input, errorElement, 'Account number must be 10-20 digits');
+            return false;
+        }
+      
+        clearError(input, errorElement);
+        return true;
+    }
+
+    function validatePincode(input) {
+        const value = input.value.trim().replace(/\D/g, '');
+        input.value = value; // Auto-format to remove non-digits
+        const errorElement = document.getElementById(input.id + '_error');
+      
+        if (!value) {
+            clearError(input, errorElement);
+            return true;
+        }
+      
+        if (!SECURITY_CONFIG.validationRules.pincode.test(value)) {
+            showError(input, errorElement, 'PIN code must be 6 digits');
+            return false;
+        }
+      
+        clearError(input, errorElement);
+        return true;
+    }
+
+    function validateDate(input) {
+        const value = input.value;
+        const errorElement = document.getElementById(input.id + '_error');
+      
+        if (!value) {
+            clearError(input, errorElement);
+            return true;
+        }
+      
+        const date = new Date(value);
+        const today = new Date();
+        const minDate = new Date(input.min || '01-01-1900');
+        const maxDate = new Date(input.max || '31-12-2040');
+      
+        if (isNaN(date.getTime())) {
+            showError(input, errorElement, 'Invalid date format');
+            return false;
+        }
+      
+        if (date < minDate || date > maxDate) {
+            showError(input, errorElement, `Date must be between ${minDate.toISOString().split('T')[0]} and ${maxDate.toISOString().split('T')[0]}`);
+            return false;
+        }
+      
+        clearError(input, errorElement);
+        return true;
+    }
+
+    function validateAmount(input) {
+        const value = input.value.trim().replace(/[^0-9.]/g, '');
+        input.value = value; // Auto-format
+        const errorElement = document.getElementById(input.id + '_error');
+      
+        if (!value) {
+            clearError(input, errorElement);
+            return true;
+        }
+      
+        if (!SECURITY_CONFIG.validationRules.amount.test(value)) {
+            showError(input, errorElement, 'Enter a valid amount (e.g., 1500.50)');
+            return false;
+        }
+      
+        const amount = parseFloat(value);
+        if (amount < 0) {
+            showError(input, errorElement, 'Amount cannot be negative');
+            return false;
+        }
+      
+        if (amount > 10000000) { // 10 million limit
+            showError(input, errorElement, 'Amount exceeds maximum limit');
+            return false;
+        }
+      
+        clearError(input, errorElement);
+        return true;
+    }
+
+    function validateNumeric(input) {
+        const value = input.value.trim().replace(/\D/g, '');
+        input.value = value; // Auto-format
+        const errorElement = document.getElementById(input.id + '_error');
+      
+        if (!value) {
+            clearError(input, errorElement);
+            return true;
+        }
+      
+        if (!SECURITY_CONFIG.validationRules.numeric.test(value)) {
+            showError(input, errorElement, 'Only numbers allowed');
+            return false;
+        }
+      
+        clearError(input, errorElement);
+        return true;
+    }
+
+    function validateTextField(input) {
+        const value = input.value.trim();
+        const errorElement = document.getElementById(input.id + '_error');
+      
+        if (!value) {
+            clearError(input, errorElement);
+            return true;
+        }
+      
+        // Prevent script injection
+        if (/<script|javascript:|on\w+\s*=/.test(value.toLowerCase())) {
+            showError(input, errorElement, 'Invalid characters detected');
+            input.value = value.replace(/[<>]/g, ''); // Sanitize
+            return false;
+        }
+      
+        clearError(input, errorElement);
+        return true;
+    }
+
+    function validateAddress(input) {
+        const value = input.value.trim();
+        const errorElement = document.getElementById(input.id + '_error');
+      
+        if (!value) {
+            clearError(input, errorElement);
+            return true;
+        }
+      
+        // Basic sanitization for addresses
+        const sanitized = value.replace(/[<>]/g, '');
+        if (sanitized !== value) {
+            input.value = sanitized;
+            showError(input, errorElement, 'Invalid characters removed');
+            return false;
+        }
+      
+        clearError(input, errorElement);
+        return true;
+    }
+
+    function showError(input, errorElement, message) {
+        input.classList.add('error');
+        if (errorElement) {
+            errorElement.textContent = message;
+            errorElement.classList.add('show');
+        }
+    }
+
+    function clearError(input, errorElement) {
+        input.classList.remove('error');
+        if (errorElement) {
+            errorElement.classList.remove('show');
+        }
+    }
+
+    // ===================== AUDIT LOGGING =====================
+    function logAudit(action, details) {
+        if (!SECURITY_CONFIG.auditLogging) return;
+      
+        const logEntry = {
+            timestamp: new Date().toISOString(),
+            action: action,
+            details: details,
+            employeeId: currentEmployeeId.textContent,
+            page: 'form1.html'
+        };
+      
+        auditLog.push(logEntry);
+      
+        // Store in localStorage (in real implementation, send to server)
+        localStorage.setItem('auditLog', JSON.stringify(auditLog.slice(-100))); // Keep last 100 entries
+      
+        // Show notification
+        auditNotification.textContent = `📝 ${action}: ${details.substring(0, 30)}...`;
+        auditNotification.classList.add('show');
+        setTimeout(() => {
+            auditNotification.classList.remove('show');
+        }, 3000);
+    }
+
+    // ===================== FORM FUNCTIONS =====================
+    function validateAllFields() {
+        const inputs = document.querySelectorAll('[data-type]');
+        let allValid = true;
+        let errorCount = 0;
+      
+        inputs.forEach(input => {
+            const validator = getValidatorForType(input.getAttribute('data-type'));
+            if (validator && !validator(input)) {
+                allValid = false;
+                errorCount++;
+            }
+        });
+      
+        if (allValid) {
+            showStatus('✓ All fields are valid!');
+            logAudit('VALIDATION', 'All fields validated successfully');
+        } else {
+            showStatus(`✗ Found ${errorCount} validation error(s).`);
+            logAudit('VALIDATION', `Validation failed with ${errorCount} errors`);
+        }
+        return allValid;
+    }
+
+    function validateAndSave() {
+        if (validateAllFields()) {
+            saveFormData();
+        } else {
+            alert('Please fix validation errors before saving.');
+            logAudit('SAVE_ATTEMPT', 'Save attempted with validation errors');
+        }
+    }
+
+    function validateAndPrint() {
+        if (validateAllFields()) {
+            saveFormData();
+            setTimeout(() => {
+                window.print();
+                logAudit('PRINT', 'Form printed');
+            }, 500);
+        } else {
+            alert('Please fix validation errors before printing.');
+        }
+    }
+
+    function validateAndNavigate(target) {
+        if (validateAllFields()) {
+            saveFormData();
+            showStatus('Saving data and redirecting...');
+            logAudit('NAVIGATION', `Navigating to ${target}`);
+            setTimeout(() => {
+                window.location.href = target === 'form2' ? 'form2.html' : 'index.html';
+            }, 1500);
+        } else {
+            alert('Please fix validation errors before proceeding.');
+        }
+    }
+
+    function secureClearForm() {
+        if (confirm('⚠️ SECURITY WARNING: This will permanently clear all form data. Are you sure?')) {
+            const inputs = document.querySelectorAll('.form-input');
+            inputs.forEach(input => {
+                // Securely clear sensitive fields
+                if (input.classList.contains('sensitive-data')) {
+                    input.value = '████████'; // Mask sensitive data
+                } else {
+                    input.value = '';
+                }
+                input.classList.remove('auto-filled');
+                input.classList.remove('error');
+            });
+          
+            // Clear validation messages
+            document.querySelectorAll('.validation-message').forEach(msg => {
+                msg.classList.remove('show');
+            });
+          
+            localStorage.removeItem('form1Data');
+            localStorage.removeItem('form1EmployeeId');
+          
+            showStatus('Form securely cleared.');
+            logAudit('CLEAR_FORM', 'Form data cleared securely');
+        }
+    }
+
+    function secureGoHome() {
+        saveFormData();
+        logAudit('NAVIGATION', 'Returning to home page');
+        window.location.href = 'index.html';
+    }
+
+    // ===================== DATA LOADING & MAPPING =====================
+    function loadFormData() {
+        try {
+            // Get data from index.html search
+            const excelDataStr = localStorage.getItem('excelEmployeeData');
+            const employeeIdStr = localStorage.getItem('searchedEmployeeId');
+          
+            if (employeeIdStr) {
+                currentEmployeeId.textContent = employeeIdStr;
+            }
+          
+            if (!excelDataStr) {
+                showStatus('No Excel data found in localStorage. Please load from index.html first.');
+                return;
+            }
+          
+            const rawData = JSON.parse(excelDataStr);
+            const employeeId = rawData['Employee ID'] || employeeIdStr;
+            if (employeeId) {
+                currentEmployeeId.textContent = employeeId;
+                localStorage.setItem('searchedEmployeeId', employeeId);
+            }
+          
+            // Column to field mapping - UPDATED ACCORDING TO PDF
+            const columnMapping = {
+                // Section 1: APPLICANT DETAILS
+                '1': 'Name of the applicant',
+                '1A': 'Date of birth of applicant',
+                '1B': 'Age',
+                '1C': 'Pension Account No',
+                '1D': 'Branch',
+                '1E': 'Branch Code No.',
+                '1F': 'Mobile No.(s)',
+                '1G': 'Email ID',
+                '1H': 'Address -- Door No. & Land mark',
+                '1I': 'Street',
+                '1J': 'Town/Place',
+                '1K': 'District',
+                '1L': 'PIN Code',
+                '1M': 'Occupation',
+                '1N': 'Income',
+                
+                // Section 2: DECEASED EMPLOYEE DETAILS
+                '2': 'Name of the deceased employee/\nPensioner of the Bank',
+                '2B': 'Pension Account No_deceased',
+                '2C': 'Branch_deceased',
+                '2D': 'Branch Code No._deceased',
+                '2E': 'P.F. No.',
+                '2F': 'Date of death',
+                '2G': 'Died due to',
+                '2H_deceased': 'Date of birth of deceased', // Note: Different from 2H in Section 8
+                
+                // Section 3: PENSION PAYING BRANCH DETAILS
+                '3': 'Pension Paying Branch Name',
+                '3A': 'Branch Code_paying',
+                '3B': 'Branch Address -- D. No. Street_paying',
+                '3C': 'Street -- 1_paying',
+                '3D': 'Place_paying',
+                '3E': 'District_paying',
+                '3F': 'PIN Code_paying',
+                '3G': 'Phone -- STD Code_paying',
+                '3H': 'No._paying',
+                
+                // Section 4: CM (HR) ADDRESS
+                '4': 'CM (HR) Address -- D. No. Street',
+                '4A': 'Street -- 1_hr',
+                '4B': 'Place_hr',
+                '4C': 'District_hr',
+                '4D': 'PIN Code_hr',
+                '4E': 'Phone -- Mobile_hr',
+                '4F': 'Email_hr',
+                
+                // Section 5: PLACE OF EXECUTION
+                '5': 'Place of Execution',
+                '5A': 'Date_execution',
+                
+                // Section 6: LIFE MEMBERSHIP
+                '6': 'Life Membership No',
+                
+                // Section 7: NOMINEE DETAILS
+                '7': 'Nominee Name',
+                '7B': 'Date of Birth_nominee',
+                '7C': 'Relationship',
+                '7D': 'Address_nominee',
+                
+                // Section 8: LOAN DETAILS (UPDATED ACCORDING TO PDF)
+                '2H': 'Individual Loan -- A/c No.',
+                // Try these common variations - pick the one that matches your Excel
+                '2I': 'Outstandings',
+                '2J': '(2) A/c No.',
+                '2K': 'Outstandings_2',
+                '2L': 'Housing Loan Branch Name',
+                '2M': 'Branch Code_housing',
+                '2N': 'Branch Address -- D.No. Street_housing',
+                '2O': 'Street -- 1_housing', // Note: This is "20" not "2O" (number twenty)
+                '2P': 'Place_housing',
+                '2Q': 'District_housing',
+                '2R': 'PIN Code_housing',
+                '2S': 'Phone -- STD Code_housing',
+                '2T': 'No._housing',
+                '2U': 'Email_housing',
+                
+                // Section 9: SBI LIFE OFFICE ADDRESS
+                '8': 'SBI Life Office Address'
+            };
+          
+            const mappedData = {};
+            
+            // Map standard fields
+            for (let fieldCode in columnMapping) {
+                const colName = columnMapping[fieldCode];
+                // Handle special case for 2H (deceased DOB vs loan account)
+                if (fieldCode === '2H_deceased') {
+                    // This is deceased DOB, not loan account
+                    mappedData['2H_deceased'] = String(rawData[colName] || '');
+                } else {
+                    mappedData[fieldCode] = String(rawData[colName] || '');
+                }
+            }
+          
+            // Special handling for '7A' (S/o D/o W/o)
+            let sodow = rawData['S/o D/o W/o'] || '';
+            if (sodow.trim()) {
+                let parts = sodow.trim().split(/\s+/, 2);
+                let relType = parts[0] || '';
+                let relName = parts[1] || '';
+                mappedData['7A'] = JSON.stringify({ type: relType, name: relName });
+            }
+          
+            // Special handling for '9' (SBI Life Office Address - concatenate)
+            const sbiParts = [
+                rawData['SBI Life Office Address -- D. No. Street'] || '',
+                rawData['Street -- 1_sbi'] || '',
+                rawData['Place_sbi'] || '',
+                rawData['District_sbi'] || '',
+                rawData['PIN Code_sbi'] ? `PIN: ${rawData['PIN Code_sbi']}` : '',
+                rawData['Phone -- Mobile_sbi'] ? `Phone: ${rawData['Phone -- Mobile_sbi']}` : '',
+                rawData['Email_sbi'] || ''
+            ].filter(part => part.trim());
+            mappedData['8'] = sbiParts.join(', ');
+          
+            // Now fill the form using mappedData
+            Object.keys(mappedData).forEach(fieldCode => {
+                // Special case: 2H_deceased is for deceased DOB field, not loan account
+                const targetFieldCode = fieldCode === '2H_deceased' ? '2H_deceased_field' : fieldCode;
+             
+                 const input = document.querySelector(`[data-field="${fieldCode}"]`);
+
+                if (input && mappedData[fieldCode]) {
+                    // Special handling for 7A (relation)
+                    if (fieldCode === '7A') {
+                        try {
+                            const relationData = JSON.parse(mappedData[fieldCode]);
+                            const checkboxMap = {
+                                'S/o': 'field_7A_son',
+                                'D/o': 'field_7A_daughter',
+                                'W/o': 'field_7A_wife'
+                            };
+                            const checkboxId = checkboxMap[relationData.type] || '';
+                            const checkbox = document.getElementById(checkboxId);
+                            if (checkbox) checkbox.checked = true;
+                            if (relationData.name) {
+                                document.getElementById('field_7A_name').value = relationData.name;
+                                document.getElementById('field_7A_name').classList.add('auto-filled');
+                            }
+                        } catch(e) {
+                            // Fallback: set to name field
+                            document.getElementById('field_7A_name').value = mappedData[fieldCode];
+                            document.getElementById('field_7A_name').classList.add('auto-filled');
+                        }
+                    } else {
+                        input.value = mappedData[fieldCode];
+                        input.classList.add('auto-filled');
+                    }
+                  
+                    // Validate loaded data
+                    const validator = getValidatorForType(input.getAttribute('data-type'));
+                    if (validator) {
+                        validator(input);
+                    }
+                  
+                    // Special handling for dates (convert dd-mm-yyyy to yyyy-mm-dd)
+                    if (['1A', '2F', '2H_deceased', '7B', '5A'].includes(fieldCode)) {
+                        input.value = formatDateForInput(mappedData[fieldCode]);
+                    }
+                }
+            });
+          
+            // Calculate age if DOB is loaded
+            if (mappedData['1A']) {
+                setTimeout(calculateAge, 100);
+            }
+          
+            showStatus(`Loaded and mapped data for Employee ID: ${employeeId || 'Unknown'}`);
+            logAudit('DATA_LOAD', `Loaded and mapped Excel data for employee ${employeeId}`);
+        } catch (error) {
+            console.error('Error loading form data:', error);
+            showStatus('Error loading/mapping Excel data. Please fill form manually.');
+            logAudit('ERROR', `Error loading form data: ${error.message}`);
+        }
+    }
+
+    // Calculate age from date of birth
+    function calculateAge() {
+        const dobInput = document.getElementById('field_1A');
+        const ageInput = document.getElementById('field_1B');
+      
+        if (!dobInput.value) {
+            ageInput.value = '';
+            ageInput.classList.remove('auto-filled');
+            return;
+        }
+      
+        const dob = new Date(dobInput.value);
+        const today = new Date();
+      
+        let age = today.getFullYear() - dob.getFullYear();
+        const monthDiff = today.getMonth() - dob.getMonth();
+      
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+            age--;
+        }
+      
+        ageInput.value = age;
+        ageInput.classList.add('auto-filled');
+    }
+
+    // Format date for input field (handles dd-mm-yyyy from Excel)
+    function formatDateForInput(dateString) {
+        if (!dateString) return '';
+      
+        // Handle dd-mm-yyyy format from Excel
+        if (dateString.match(/^\d{2}-\d{2}-\d{4}$/)) {
+            const [d, m, y] = dateString.split('-').map(part => part.trim());
+            return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+        }
+      
+        const date = new Date(dateString);
+        if (isNaN(date.getTime())) return dateString;
+      
+        return date.toISOString().split('T')[0];
+    }
+
+    // Save form data to localStorage
+    function saveFormData() {
+        try {
+            const formData = {};
+            const inputs = document.querySelectorAll('[data-field]');
+          
+            inputs.forEach(input => {
+                const fieldCode = input.getAttribute('data-field');
+                if (fieldCode && input.value) {
+                    // Special handling for 7A checkbox group
+                    if (fieldCode === '7A_name') {
+                        return; // Skip, handled below
+                    }
+                    formData[fieldCode] = input.value;
+                }
+            });
+          
+            // Handle special fields: Checkbox group for S/o D/o W/o
+            const relationType = document.querySelector('input[name="relation"]:checked');
+            const relationName = document.getElementById('field_7A_name').value;
+            if (relationType || relationName) {
+                formData['7A'] = JSON.stringify({
+                    type: relationType ? relationType.value : '',
+                    name: relationName
+                });
+            }
+          
+            // Save to localStorage
+            localStorage.setItem('form1Data', JSON.stringify(formData));
+          
+            // Also save employee ID if available
+            const employeeId = currentEmployeeId.textContent;
+            if (employeeId && employeeId !== 'Not Loaded') {
+                localStorage.setItem('form1EmployeeId', employeeId);
+            }
+          
+            showStatus('Form data saved successfully!');
+            logAudit('DATA_SAVE', `Form data saved for employee ${employeeId}`);
+          
+        } catch (error) {
+            console.error('Error saving form data:', error);
+            showStatus('Error saving data. Please try again.');
+            logAudit('ERROR', `Error saving form data: ${error.message}`);
+        }
+    }
+
+    // Show status message
+    function showStatus(message) {
+        statusMessage.textContent = message;
+        statusMessage.classList.add('show');
+      
+        setTimeout(() => {
+            statusMessage.classList.remove('show');
+        }, 5000);
+    }
+
+    // Auto-save on input change
+    let saveTimeout;
+    document.querySelectorAll('.form-input').forEach(input => {
+        input.addEventListener('input', function() {
+            if (this.classList.contains('auto-filled')) {
+                this.classList.remove('auto-filled');
+            }
+          
+            // Validate on input
+            const validator = getValidatorForType(this.getAttribute('data-type'));
+            if (validator) {
+                validator(this);
+            }
+          
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(saveFormData, 2000);
+          
+            // Log field modification
+            logAudit('FIELD_EDIT', `Modified field: ${this.id}`);
+        });
+    });
+</script>
+</body>
+</html>
